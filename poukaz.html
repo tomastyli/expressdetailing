@@ -447,7 +447,10 @@ main > section.section { height: auto; min-height: calc(var(--h, 1) * 100svh); }
 .pk-faq dd { margin: var(--s-2) 0 var(--s-4); color: var(--muted); }
 .pk-pay { margin-top: var(--s-6); padding: clamp(24px, 3vw, 40px); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-5) var(--s-7); align-items: start; }
 .pk-pay:focus { outline: none; }
-.pk-pay h2 { font-size: clamp(26px, 2.2vw, 36px); grid-column: 1 / -1; }
+.pk-pay h2 { font-size: clamp(28px, 2.6vw, 40px); }
+.pk-done { grid-column: 1 / -1; display: flex; gap: var(--s-4); align-items: flex-start; padding-bottom: var(--s-5); border-bottom: 1px solid var(--line); }
+.pk-done svg { flex: none; width: 52px; height: 52px; padding: 12px; border-radius: 50%; background: var(--accent); fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.pk-done p { color: var(--ink) !important; margin-top: var(--s-2); }
 .pk-pay dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: var(--s-3) var(--s-5); align-content: start; }
 .pk-pay dt { color: var(--muted); }
 .pk-pay dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -708,14 +711,15 @@ main > section.section { height: auto; min-height: calc(var(--h, 1) * 100svh); }
   form.addEventListener('form:sent', function (e) {
     var d = e.detail || {}, when = d.promise || 'po připsání platby';
     if (d.account && d.qr) {
-      box.innerHTML = '<h2>Děkuji, objednávka je přijatá. Teď už jen platba.</h2>' +
+      box.innerHTML = '<div class="pk-done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><h2>Objednáno. Děkuji!</h2><p>Objednávka poukazu je přijatá. Teď už jen zaplatíte a poukaz vám pošlu.</p></div></div>' +
         '<dl><dt>Číslo účtu</dt><dd>' + esc(d.account) + '</dd><dt>Částka</dt><dd>' + esc(kc(d.amount)) + '</dd><dt>Variabilní symbol</dt><dd>' + esc(d.vs) + '</dd></dl>' +
         '<img src="' + esc(d.qr) + '" alt="QR kód pro platbu" width="200" height="200">' +
         '<p class="pk-pay__vs"><b>Při platbě prosím vyplňte variabilní symbol ' + esc(d.vs) + '.</b> Podle něj platbu poznám a pošlu poukaz právě vám. Pokud platíte bez QR kódu, napište do zprávy pro příjemce i své jméno.</p>' + '<p>QR kód naskenujte v mobilní bance, všechny údaje včetně variabilního symbolu se vyplní samy. Stejné údaje jsem vám poslal e-mailem. Poukaz vám pošlu e-mailem jako PDF ' + esc(when) + '.</p>';
     } else {
-      box.innerHTML = '<h2>Děkuji, objednávka je přijatá.</h2><p>Ozvu se vám s platebními údaji. Poukaz vám pošlu e-mailem jako PDF ' + esc(when) + '.</p>';
+      box.innerHTML = '<div class="pk-done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><h2>Objednáno. Děkuji!</h2><p>Objednávka poukazu je přijatá. Ozvu se vám s platebními údaji. Poukaz vám pošlu e-mailem jako PDF ' + esc(when) + '.</p></div></div>';
     }
     form.hidden = true; box.hidden = false; box.focus();
+    var ck = document.getElementById('ck'); if (ck) ck.hidden = true;   // nothing covers the payment details
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 })();
