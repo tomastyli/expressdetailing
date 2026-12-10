@@ -170,7 +170,7 @@ function sendEmail(env, r) {
 function sendCustomerEmail(env, r, pay) {
   const when = PROMISE || 'po připsání platby';
   const lines = pay
-    ? ['Dobrý den,', '', 'děkuji za objednávku dárkového poukazu. Platbu prosím pošlete na tyto údaje:', '', `Číslo účtu: ${pay.account}`, `Částka: ${kc(r.amount)}`, `Variabilní symbol: ${r.vs}`, '', `Poukaz vám pošlu e-mailem jako PDF ${when}. Můžete ho vytisknout nebo přeposlat obdarovanému.`, 'Platí do 31. 12. 2027.', '', 'Jan Nechvíle, Express Detailing', '+420 792 302 615']
+    ? ['Dobrý den,', '', 'děkuji za objednávku dárkového poukazu. Platbu prosím pošlete na tyto údaje:', '', `Číslo účtu: ${pay.account}`, `Částka: ${kc(r.amount)}`, `Variabilní symbol: ${r.vs}`, '', `Při platbě prosím vyplňte variabilní symbol ${r.vs}. Podle něj platbu poznám. Pokud platíte bez QR kódu, napište do zprávy pro příjemce i své jméno.`, '', `Poukaz vám pošlu e-mailem jako PDF ${when}. Můžete ho vytisknout nebo přeposlat obdarovanému.`, 'Platí do 31. 12. 2027.', '', 'Jan Nechvíle, Express Detailing', '+420 792 302 615']
     : ['Dobrý den,', '', 'děkuji za objednávku dárkového poukazu. Ozvu se vám s platebními údaji.', `Poukaz vám pošlu e-mailem jako PDF ${when}.`, '', 'Jan Nechvíle, Express Detailing', '+420 792 302 615'];
   const td = 'padding:8px 0;border-bottom:1px solid #ddd';
   const html =
@@ -182,6 +182,7 @@ function sendCustomerEmail(env, r, pay) {
         `<tr><td style="${td};color:#57595e;width:45%">Číslo účtu</td><td style="${td}"><b>${esc(pay.account)}</b></td></tr>` +
         `<tr><td style="${td};color:#57595e">Částka</td><td style="${td}"><b>${esc(kc(r.amount))}</b></td></tr>` +
         `<tr><td style="${td};color:#57595e">Variabilní symbol</td><td style="${td}"><b>${esc(r.vs)}</b></td></tr></table>` +
+        `<p style="margin:0 0 16px;padding:12px 14px;background:#f3f3f0;border-radius:8px"><b>Při platbě prosím vyplňte variabilní symbol ${esc(r.vs)}.</b> Podle něj platbu poznám. Pokud platíte bez QR kódu, napište do zprávy pro příjemce i své jméno.</p>` +
         `<p style="margin:0 0 16px"><img src="${esc(pay.qr)}" width="200" height="200" alt="QR platba"></p>` +
         `<p style="margin:0 0 8px">Poukaz vám pošlu e-mailem jako PDF ${esc(when)}. Můžete ho vytisknout nebo přeposlat obdarovanému. Platí do 31. 12. 2027.</p>`
       : `<p>Ozvu se vám s platebními údaji. Poukaz vám pošlu e-mailem jako PDF ${esc(when)}.</p>`) +

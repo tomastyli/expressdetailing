@@ -453,6 +453,7 @@ main > section.section { height: auto; min-height: calc(var(--h, 1) * 100svh); }
 .pk-pay dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 .pk-pay img { width: 200px; height: 200px; display: block; background: #fff; border-radius: var(--r-md); padding: 8px; }
 .pk-pay p { grid-column: 1 / -1; color: var(--muted); }
+.pk-pay p.pk-pay__vs { color: var(--ink); padding: var(--s-4) var(--s-5); border-radius: var(--r-md); background: var(--bg); border-left: 0; }
 @media (max-width: 899px) {
   .pk-reviews__list { grid-template-columns: minmax(0, 1fr); }
   .pk-pay { grid-template-columns: minmax(0, 1fr); }
@@ -548,7 +549,7 @@ main > section.section { height: auto; min-height: calc(var(--h, 1) * 100svh); }
         <h2>Jak to funguje</h2>
         <ol>
           <li><b>Objednávka</b><em>2 minuty</em><span>Vyberete poukaz a vyplníte jméno, telefon a e-mail.</span></li>
-          <li><b>Platba přes QR kód</b><em>hned po objednávce</em><span>Číslo účtu, částku a QR kód pro mobilní banku uvidíte hned na obrazovce. Stejné údaje vám přijdou e-mailem.</span></li>
+          <li><b>Platba přes QR kód</b><em>hned po objednávce</em><span>Číslo účtu, částku, variabilní symbol a QR kód pro mobilní banku uvidíte hned na obrazovce. Stejné údaje vám přijdou e-mailem.</span></li>
           <li><b>Poukaz v PDF e-mailem</b><em data-promise>ještě ten den, kdy platba dorazí</em><span>Poukaz vám pošlu e-mailem jako PDF. Můžete ho vytisknout, nebo rovnou přeposlat obdarovanému.</span></li>
         </ol>
         <figure class="pk-sample"><img src="assets/poukaz/ukazka-pdf.jpg" alt="Ukázka poukazu v PDF na 2 000 Kč s platností do 31. 12. 2027" width="1664" height="832" loading="lazy"><figcaption>Takhle poukaz v PDF vypadá. Ukázka.</figcaption></figure>
@@ -710,7 +711,7 @@ main > section.section { height: auto; min-height: calc(var(--h, 1) * 100svh); }
       box.innerHTML = '<h2>Děkuji, objednávka je přijatá. Teď už jen platba.</h2>' +
         '<dl><dt>Číslo účtu</dt><dd>' + esc(d.account) + '</dd><dt>Částka</dt><dd>' + esc(kc(d.amount)) + '</dd><dt>Variabilní symbol</dt><dd>' + esc(d.vs) + '</dd></dl>' +
         '<img src="' + esc(d.qr) + '" alt="QR kód pro platbu" width="200" height="200">' +
-        '<p>QR kód naskenujte v mobilní bance, údaje se vyplní samy. Stejné údaje jsem vám poslal e-mailem. Poukaz vám pošlu e-mailem jako PDF ' + esc(when) + '.</p>';
+        '<p class="pk-pay__vs"><b>Při platbě prosím vyplňte variabilní symbol ' + esc(d.vs) + '.</b> Podle něj platbu poznám a pošlu poukaz právě vám. Pokud platíte bez QR kódu, napište do zprávy pro příjemce i své jméno.</p>' + '<p>QR kód naskenujte v mobilní bance, všechny údaje včetně variabilního symbolu se vyplní samy. Stejné údaje jsem vám poslal e-mailem. Poukaz vám pošlu e-mailem jako PDF ' + esc(when) + '.</p>';
     } else {
       box.innerHTML = '<h2>Děkuji, objednávka je přijatá.</h2><p>Ozvu se vám s platebními údaji. Poukaz vám pošlu e-mailem jako PDF ' + esc(when) + '.</p>';
     }
