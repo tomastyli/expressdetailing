@@ -423,6 +423,41 @@ main > section.section { height: auto; min-height: calc(var(--h, 1) * 100svh); }
   .pk-hero__photo { max-height: none; justify-self: stretch; }
   .pk-how ol { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* voucher page, round 2: before/after in the intro, steps with times, a sample, reviews, questions, payment after ordering */
+.pk-hero__ba { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); width: 100%; }
+.pk-hero__ba figure { margin: 0; position: relative; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 3 / 4; background: var(--surface); }
+.pk-hero__ba img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pk-hero__ba figcaption { position: absolute; left: var(--s-3); top: var(--s-3); padding: 4px 10px; border-radius: 8px; background: var(--bg); font-size: var(--t-small); font-weight: 500; }
+.pk-how em { font-style: normal; font-size: var(--t-small); color: var(--accent); font-weight: 500; }
+.pk-sample { margin: clamp(40px, 5vw, 64px) 0 0; max-width: 760px; }
+.pk-sample img { width: 100%; height: auto; display: block; border-radius: var(--r-md); border: 1px solid var(--line); box-shadow: 0 18px 40px color-mix(in srgb, var(--ink) 10%, transparent); }
+.pk-sample figcaption { margin-top: var(--s-3); font-size: var(--t-small); color: var(--muted); }
+.pk-reviews { margin-top: clamp(80px, 10vw, 140px); }
+.pk-reviews h2 { font-size: clamp(30px, 2.6vw, 44px); }
+.pk-reviews .muted { margin-top: var(--s-3); }
+.pk-reviews__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) clamp(24px, 3vw, 48px); margin: var(--s-6) 0 var(--s-5); }
+.pk-reviews blockquote { margin: 0; border-top: 1px solid var(--line); padding-top: var(--s-5); display: grid; gap: var(--s-3); align-content: start; }
+.pk-reviews blockquote p { font-size: var(--t-lead); line-height: 1.45; }
+.pk-reviews blockquote footer { font-size: var(--t-small); color: var(--muted); }
+.pk-faq { margin-top: clamp(56px, 7vw, 96px); max-width: 760px; }
+.pk-faq h2 { font-size: clamp(24px, 2vw, 32px); }
+.pk-faq dl { margin: var(--s-5) 0 0; }
+.pk-faq dt { font-weight: 500; padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.pk-faq dd { margin: var(--s-2) 0 var(--s-4); color: var(--muted); }
+.pk-pay { margin-top: var(--s-6); padding: clamp(24px, 3vw, 40px); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-5) var(--s-7); align-items: start; }
+.pk-pay:focus { outline: none; }
+.pk-pay h2 { font-size: clamp(26px, 2.2vw, 36px); grid-column: 1 / -1; }
+.pk-pay dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: var(--s-3) var(--s-5); align-content: start; }
+.pk-pay dt { color: var(--muted); }
+.pk-pay dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pk-pay img { width: 200px; height: 200px; display: block; background: #fff; border-radius: var(--r-md); padding: 8px; }
+.pk-pay p { grid-column: 1 / -1; color: var(--muted); }
+.pk-pay p.pk-pay__vs { color: var(--ink); padding: var(--s-4) var(--s-5); border-radius: var(--r-md); background: var(--bg); border-left: 0; }
+@media (max-width: 899px) {
+  .pk-reviews__list { grid-template-columns: minmax(0, 1fr); }
+  .pk-pay { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 
 </head>
@@ -486,7 +521,10 @@ main > section.section { height: auto; min-height: calc(var(--h, 1) * 100svh); }
           <p class="pk-proof"><svg viewBox="0 0 90 16" aria-hidden="true"><g fill="currentColor"><path id="pst" d="M8 .8l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L.8 6.1l5-.7z"/><use href="#pst" x="18.5"/><use href="#pst" x="37"/><use href="#pst" x="55.5"/><use href="#pst" x="74"/></g></svg>5,0 na Googlu, přes 50 spokojených zákazníků</p>
           <div class="btn-row"><a class="btn btn--primary" href="#objednat">Vybrat poukaz</a><a class="btn btn--secondary" href="tel:+420792302615">Zavolat</a></div>
         </div>
-        <figure class="pk-hero__photo"><img src="assets/foto/porsche.jpg" alt="Interiér Porsche Cayenne po hloubkovém čištění" width="825" height="1100" fetchpriority="high"></figure>
+        <div class="pk-hero__ba">
+          <figure><img src="assets/foto/sedadlo-pred.jpg" alt="Světlá sedačka před čištěním, skvrny od vody" width="1050" height="1400" fetchpriority="high"><figcaption>Před</figcaption></figure>
+          <figure><img src="assets/foto/sedadlo-po.jpg" alt="Stejná sedačka po tepování" width="1050" height="1400" fetchpriority="high"><figcaption>Po</figcaption></figure>
+        </div>
       </div>
 
       <div class="pk-block">
@@ -510,19 +548,26 @@ main > section.section { height: auto; min-height: calc(var(--h, 1) * 100svh); }
       <div class="pk-how">
         <h2>Jak to funguje</h2>
         <ol>
-          <li><b>Vyberete poukaz a vyplníte údaje</b><span>Poukaz na čištění interiéru za 3 000 Kč, nebo na libovolnou částku od 1 000 Kč.</span></li>
-          <li><b>Pošlu platební údaje a poukaz</b><span>Ozvu se vám s platebními údaji. Po připsání platby vám poukaz pošlu e-mailem jako PDF, můžete ho vytisknout nebo přeposlat.</span></li>
-          <li><b>Obdarovaný si domluví termín</b><span>Zavolá mi nebo si termín rezervuje na webu a já za ním přijedu.</span></li>
+          <li><b>Objednávka</b><em>2 minuty</em><span>Vyberete poukaz a vyplníte jméno, telefon a e-mail.</span></li>
+          <li><b>Platba přes QR kód</b><em>hned po objednávce</em><span>Číslo účtu, částku, variabilní symbol a QR kód pro mobilní banku uvidíte hned na obrazovce. Stejné údaje vám přijdou e-mailem.</span></li>
+          <li><b>Poukaz v PDF e-mailem</b><em data-promise>ještě ten den, kdy platba dorazí</em><span>Poukaz vám pošlu e-mailem jako PDF. Můžete ho vytisknout, nebo rovnou přeposlat obdarovanému.</span></li>
         </ol>
+        <figure class="pk-sample"><img src="assets/poukaz/ukazka-pdf.jpg" alt="Ukázka poukazu v PDF na 2 000 Kč s platností do 31. 12. 2027" width="1664" height="832" loading="lazy"><figcaption>Takhle poukaz v PDF vypadá. Ukázka.</figcaption></figure>
       </div>
 
-      <blockquote class="pk-quote">
-        <p>„Naprostá spokojenost! V neděli se věnoval mému i manželovu autu a odvedl opravdu skvělou práci. Je vidět, že si dává záležet na každém detailu a výsledek je perfektní. Určitě doporučuji a rádi se znovu vrátíme!“</p>
-        <footer>Soňa Vargová, komentář na Facebooku</footer>
-      </blockquote>
+      <div class="pk-reviews">
+        <h2>Co říkají zákazníci</h2>
+        <p class="muted">Hodnocení 5,0 na Googlu, přes 50 spokojených zákazníků.</p>
+        <div class="pk-reviews__list">
+          <blockquote><p>„Interiér byl dost špinavý po zimě a teď je jako nový. Opravdu pečlivá práce, všechno čisté do detailu. Určitě doporučuju.“</p><footer>Matouš Rejman, recenze na Googlu</footer></blockquote>
+          <blockquote><p>„Naprostá spokojenost! V neděli se věnoval mému i manželovu autu a odvedl opravdu skvělou práci. Je vidět, že si dává záležet na každém detailu a výsledek je perfektní. Určitě doporučuji a rádi se znovu vrátíme!“</p><footer>Soňa Vargová, komentář na Facebooku</footer></blockquote>
+          <blockquote><p>„Interiér auta vyčištěný perfektně, skvělá domluva, vysoká kvalita a cit pro detail. Doporučuji!“</p><footer>Filip Vomočil, recenze na Googlu</footer></blockquote>
+        </div>
+        <p><a class="link" href="https://www.google.com/maps/place/Express+Detailing+Litomy%C5%A1l" target="_blank" rel="noopener">Všechny recenze na Googlu</a></p>
+      </div>
 
       <h2 class="pk-order" id="objednat">Objednat poukaz</h2>
-      <form class="form poukaz-form" id="poukaz-form" method="post" action="/api/poukaz" data-endpoint="/api/poukaz" data-sending="Odesílám objednávku" data-sent="Děkuji, objednávka je odeslána. Ozvu se vám s platebními údaji. Poukaz vám po připsání platby pošlu e-mailem jako PDF." data-failed="Objednávku se nepodařilo odeslat. Zavolejte prosím na +420 792 302 615." data-fix="Zkontrolujte prosím zvýrazněná pole.">
+      <form class="form poukaz-form" id="poukaz-form" method="post" action="/api/poukaz" data-endpoint="/api/poukaz" data-sending="Odesílám objednávku" data-sent="Děkuji, objednávka je odeslána." data-failed="Objednávku se nepodařilo odeslat. Zavolejte prosím na +420 792 302 615." data-fix="Zkontrolujte prosím zvýrazněná pole.">
         <fieldset class="field field--full vchoose"><legend>1. Vyberte poukaz</legend>
           <div class="vchoose__row">
 <label class="vcard"><input type="radio" name="typ" value="interier" required data-error="Vyberte druh poukazu."><img src="assets/poukaz/interier.jpg" alt="Dárkový poukaz na hloubkové čištění interiéru, ukázka" width="1400" height="700" loading="lazy"><span class="vcard__body"><span class="vcard__t">Hloubkové čištění interiéru</span><span class="vcard__p">3 000 Kč</span><span class="vcard__s">Pokryje čištění malého auta, sedanu, kombi i SUV. U MPV a 7místných vozů se doplácí 500 Kč.</span></span></label>
@@ -540,10 +585,20 @@ main > section.section { height: auto; min-height: calc(var(--h, 1) * 100svh); }
         </select></label>
         <label class="field field--full" for="pk-note">Poznámka<textarea id="pk-note" name="note" placeholder="Například jméno obdarovaného nebo způsob předání"></textarea></label>
         <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
-        <p class="t-small muted">Po odeslání se vám ozvu s platebními údaji. Poukaz vám po připsání platby pošlu e-mailem jako PDF. Údaje použiji jen k vyřízení objednávky. Více v <a class="link" href="ochrana-osobnich-udaju.html">zásadách ochrany osobních údajů</a>. Platí <a class="link" href="obchodni-podminky.html">obchodní podmínky</a>.</p>
+        <p class="t-small muted">Po odeslání hned uvidíte číslo účtu, částku a QR kód pro platbu. Stejné údaje vám pošlu e-mailem. Poukaz vám pošlu e-mailem jako PDF ještě ten den, kdy platba dorazí. Údaje použiji jen k vyřízení objednávky. Více v <a class="link" href="ochrana-osobnich-udaju.html">zásadách ochrany osobních údajů</a>. Platí <a class="link" href="obchodni-podminky.html">obchodní podmínky</a>.</p>
         <div class="btn-row"><button class="btn btn--primary" type="submit">Objednat poukaz</button></div>
         <p class="form__status" data-form-status></p>
       </form>
+      <div class="pk-pay" id="pk-pay" hidden tabindex="-1"></div>
+      <div class="pk-faq">
+        <h2>Časté dotazy k poukazu</h2>
+        <dl>
+          <dt>Kdy mi poukaz přijde?</dt><dd>E-mailem jako PDF <span data-promise>ještě ten den, kdy platba dorazí</span>.</dd>
+          <dt>Co když obdarovaný bydlí dál?</dt><dd>Jezdím do 40 km od Litomyšle. Kdo bydlí dál, může auto přivézt na mé místo v Litomyšli.</dd>
+          <dt>Jak dlouho poukaz platí?</dt><dd>Do 31. 12. 2027, takže ho obdarovaný může uplatnit třeba až na jaře.</dd>
+          <dt>Dá se poukaz vytisknout?</dt><dd>Ano. PDF můžete vytisknout a dát pod stromeček, nebo ho obdarovanému rovnou přeposlat e-mailem.</dd>
+        </dl>
+      </div>
       <ul class="voucher-rules" aria-label="Podmínky poukazu">
         <li>Poukaz nelze vyplatit v hotovosti, rozdíl v ceně lze doplatit.</li>
         <li>Poukaz je přenosný, může ho darovat kdokoli komukoli.</li>
@@ -621,7 +676,7 @@ main > section.section { height: auto; min-height: calc(var(--h, 1) * 100svh); }
   <a class="btn btn--primary" href="rezervace.html">Rezervovat termín</a>
 </nav>
 
-<script type="module" src="assets/system.js?v=20261121c"></script>
+<script type="module" src="assets/system.js?v=20261210a"></script>
 <script>
 /* Amount field only for a free amount; source from ?zdroj=. */
 (function () {
@@ -643,6 +698,28 @@ main > section.section { height: auto; min-height: calc(var(--h, 1) * 100svh); }
 })();
 </script>
 
+<script>
+/* After the order: show the payment details from the server right away (account, amount, VS, QR). */
+(function () {
+  var form = document.getElementById('poukaz-form'), box = document.getElementById('pk-pay');
+  if (!form || !box) return;
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function kc(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' Kč'; }
+  form.addEventListener('form:sent', function (e) {
+    var d = e.detail || {}, when = d.promise || 'po připsání platby';
+    if (d.account && d.qr) {
+      box.innerHTML = '<h2>Děkuji, objednávka je přijatá. Teď už jen platba.</h2>' +
+        '<dl><dt>Číslo účtu</dt><dd>' + esc(d.account) + '</dd><dt>Částka</dt><dd>' + esc(kc(d.amount)) + '</dd><dt>Variabilní symbol</dt><dd>' + esc(d.vs) + '</dd></dl>' +
+        '<img src="' + esc(d.qr) + '" alt="QR kód pro platbu" width="200" height="200">' +
+        '<p class="pk-pay__vs"><b>Při platbě prosím vyplňte variabilní symbol ' + esc(d.vs) + '.</b> Podle něj platbu poznám a pošlu poukaz právě vám. Pokud platíte bez QR kódu, napište do zprávy pro příjemce i své jméno.</p>' + '<p>QR kód naskenujte v mobilní bance, všechny údaje včetně variabilního symbolu se vyplní samy. Stejné údaje jsem vám poslal e-mailem. Poukaz vám pošlu e-mailem jako PDF ' + esc(when) + '.</p>';
+    } else {
+      box.innerHTML = '<h2>Děkuji, objednávka je přijatá.</h2><p>Ozvu se vám s platebními údaji. Poukaz vám pošlu e-mailem jako PDF ' + esc(when) + '.</p>';
+    }
+    form.hidden = true; box.hidden = false; box.focus();
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
 <aside class="ck" id="ck" role="dialog" aria-modal="false" aria-labelledby="ck-h" hidden>
   <h2 id="ck-h">Cookies</h2>
   <p>Nezbytné cookies web potřebuje k fungování. S vaším souhlasem použiji i analytické a marketingové cookies (Google Analytics, Meta Pixel), abych věděl, odkud lidé přicházejí, a mohl měřit reklamu. Více v <a href="ochrana-osobnich-udaju.html">zásadách ochrany osobních údajů</a>.</p>
@@ -687,7 +764,13 @@ main > section.section { height: auto; min-height: calc(var(--h, 1) * 100svh); }
   document.getElementById('ck-set').addEventListener('click', function () { open(true); });
   document.getElementById('ck-save').addEventListener('click', function () { save(a.checked, m.checked); });
   document.querySelectorAll('[data-ck-open]').forEach(function (b) { b.addEventListener('click', function () { var c = read(); a.checked = !!(c && c.analytics); m.checked = !!(c && c.marketing); open(true); }); });
-  var c0 = read(); if (c0) apply(c0); else setTimeout(function () { open(false); }, 800);
+  var c0 = read();
+  if (c0) apply(c0);
+  else if (window.matchMedia('(max-width: 639px)').matches) {
+    /* on a phone the bar would cover the intro and its button: it waits until the visitor scrolls on */
+    var later = function () { if (window.scrollY > 400) { window.removeEventListener('scroll', later); open(false); } };
+    window.addEventListener('scroll', later, { passive: true });
+  } else setTimeout(function () { open(false); }, 800);
 
   // conversions for ads: only sent when the visitor agreed (the functions exist only then)
   function lead(kind, value) {
