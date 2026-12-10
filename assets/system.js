@@ -296,7 +296,9 @@ function forms() {
       try {
         const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
         if (!res.ok) throw new Error(String(res.status));
+        const answer = await res.clone().json().catch(() => null);
         clearTimeout(wait); form.reset(); say(form.dataset.sent || 'Sent.');
+        form.dispatchEvent(new CustomEvent('form:sent', { detail: answer }));
       } catch {
         clearTimeout(wait); say(form.dataset.failed || 'Not sent: the connection failed. Your words are still here; try again.');
       } finally {
