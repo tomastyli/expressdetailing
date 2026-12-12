@@ -15,7 +15,7 @@ const TYPES = {
 // Dokud je prázdné, zákazník uvidí jen, že mu platební údaje pošleš e-mailem (jako dřív).
 const ACCOUNT = '202974145/0600';
 // Slib, kdy poukaz přijde, např. 'do 24 hodin od připsání platby'. Prázdné = 'po připsání platby'.
-const PROMISE = 'ještě ten den, kdy platba dorazí';
+const PROMISE = 'ještě ten den';
 const PRICES = { interier: 3000, vstupni: 1500 };
 
 const recentSubmits = new Map();
@@ -79,7 +79,7 @@ export async function onRequestPost(context) {
       const c = await sendCustomerEmail(env, record, pay);
       if (!c || !c.ok) console.error('Customer mail failed:', c && c.status);
     } catch (e) { console.error('Customer mail error:', e); }
-    return json({ ok: true, vs, amount, account: pay ? pay.account : null, qr: pay ? pay.qr : null, promise: PROMISE || null }, 200, headers);
+    return json({ ok: true, vs, amount, qr: pay ? pay.qr : null, promise: PROMISE || null }, 200, headers);
   } catch (e) {
     console.error('Unhandled:', e);
     return json({ ok: false, error: 'server' }, 500, headers);
@@ -170,21 +170,20 @@ function sendEmail(env, r) {
 function sendCustomerEmail(env, r, pay) {
   const when = PROMISE || 'po připsání platby';
   const lines = pay
-    ? ['Dobrý den,', '', 'děkuji za objednávku dárkového poukazu. Platbu prosím pošlete na tyto údaje:', '', `Číslo účtu: ${pay.account}`, `Částka: ${kc(r.amount)}`, `Variabilní symbol: ${r.vs}`, '', `Při platbě prosím vyplňte variabilní symbol ${r.vs}. Podle něj platbu poznám. Pokud platíte bez QR kódu, napište do zprávy pro příjemce i své jméno.`, '', `Poukaz vám pošlu e-mailem jako PDF ${when}. Můžete ho vytisknout nebo přeposlat obdarovanému.`, 'Platí do 31. 12. 2027.', '', 'Jan Nechvíle, Express Detailing', '+420 792 302 615']
+    ? ['Dobrý den,', '', 'děkuji za objednávku dárkového poukazu. Zaplatit můžete QR kódem v tomto e-mailu (v HTML verzi), načtete ho v mobilní bance.', '', `Částka: ${kc(r.amount)}`, `Variabilní symbol: ${r.vs}`, '', 'Pokud QR kód nemůžete použít, zavolejte mi na 792 302 615 a platbu domluvíme.', '', `Poukaz vám pošlu e-mailem jako PDF ${when}, kdy platba dorazí. Můžete ho vytisknout nebo přeposlat obdarovanému.`, 'Platí do 31. 12. 2027.', '', 'Jan Nechvíle, Express Detailing', '+420 792 302 615']
     : ['Dobrý den,', '', 'děkuji za objednávku dárkového poukazu. Ozvu se vám s platebními údaji.', `Poukaz vám pošlu e-mailem jako PDF ${when}.`, '', 'Jan Nechvíle, Express Detailing', '+420 792 302 615'];
   const td = 'padding:8px 0;border-bottom:1px solid #ddd';
   const html =
     '<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#18191b;line-height:1.5">' +
     '<h1 style="font-size:20px;margin:0 0 12px">Děkuji za objednávku poukazu</h1>' +
     (pay
-      ? '<p style="margin:0 0 16px">Platbu prosím pošlete na tyto údaje. Nejrychlejší je naskenovat QR kód v mobilní bance.</p>' +
+      ? '<p style="margin:0 0 16px">Zaplatit můžete tímto QR kódem: načtěte ho v mobilní bance a částka i variabilní symbol se vyplní samy.</p>' +
         '<table style="border-collapse:collapse;width:100%;margin-bottom:16px">' +
-        `<tr><td style="${td};color:#57595e;width:45%">Číslo účtu</td><td style="${td}"><b>${esc(pay.account)}</b></td></tr>` +
         `<tr><td style="${td};color:#57595e">Částka</td><td style="${td}"><b>${esc(kc(r.amount))}</b></td></tr>` +
         `<tr><td style="${td};color:#57595e">Variabilní symbol</td><td style="${td}"><b>${esc(r.vs)}</b></td></tr></table>` +
-        `<p style="margin:0 0 16px;padding:12px 14px;background:#f3f3f0;border-radius:8px"><b>Při platbě prosím vyplňte variabilní symbol ${esc(r.vs)}.</b> Podle něj platbu poznám. Pokud platíte bez QR kódu, napište do zprávy pro příjemce i své jméno.</p>` +
         `<p style="margin:0 0 16px"><img src="${esc(pay.qr)}" width="200" height="200" alt="QR platba"></p>` +
-        `<p style="margin:0 0 8px">Poukaz vám pošlu e-mailem jako PDF ${esc(when)}. Můžete ho vytisknout nebo přeposlat obdarovanému. Platí do 31. 12. 2027.</p>`
+        '<p style="margin:0 0 16px;padding:12px 14px;background:#f3f3f0;border-radius:8px">Pokud QR kód nemůžete použít, zavolejte mi na <b>792 302 615</b> a platbu domluvíme.</p>' +
+        `<p style="margin:0 0 8px">Poukaz vám pošlu e-mailem jako PDF ${esc(when)}, kdy platba dorazí. Můžete ho vytisknout nebo přeposlat obdarovanému. Platí do 31. 12. 2027.</p>`
       : `<p>Ozvu se vám s platebními údaji. Poukaz vám pošlu e-mailem jako PDF ${esc(when)}.</p>`) +
     '<p style="margin-top:20px;color:#57595e;font-size:14px">Jan Nechvíle, Express Detailing<br>+420 792 302 615</p></div>';
   return fetch('https://api.resend.com/emails', {

@@ -4,7 +4,7 @@
 <script>if(!location.hash){try{history.scrollRestoration="manual"}catch(e){}window.scrollTo({top:0,left:0,behavior:"instant"})}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dárkový poukaz na čištění interiéru auta | Express Detailing</title>
+<title>Dárkový poukaz na čištění auta, vánoční dárek | Express Detailing</title>
 <!-- seo -->
 <link rel="canonical" href="https://www.expressdetailing.cz/poukaz">
 <meta property="og:url" content="https://www.expressdetailing.cz/poukaz">
@@ -17,23 +17,55 @@
   {
    "@type": "Service",
    "name": "Dárkový poukaz na čištění interiéru auta",
-   "description": "Dárkový poukaz na čištění interiéru auta v Litomyšli a okolí. Vyberte poukaz a objednejte ho online.",
+   "description": "Vánoční dárek pro řidiče: poukaz na čištění interiéru auta. Přijede k obdarovanému domů, poukaz přijde e-mailem jako PDF. Litomyšl a široké okolí, od 1 000 Kč.",
    "url": "https://www.expressdetailing.cz/poukaz",
    "provider": {
     "@id": "https://www.expressdetailing.cz/#firma",
     "@type": "AutoWash",
     "name": "Express Detailing"
    },
-   "areaServed": "Litomyšl a široké okolí"
+   "areaServed": "Litomyšl a široké okolí",
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Dárkový poukaz na hloubkové čištění interiéru",
+     "price": "3000",
+     "priceCurrency": "CZK",
+     "availability": "https://schema.org/InStock",
+     "url": "https://www.expressdetailing.cz/poukaz"
+    },
+    {
+     "@type": "Offer",
+     "name": "Dárkový poukaz na libovolnou částku",
+     "priceSpecification": {
+      "@type": "PriceSpecification",
+      "minPrice": "1000",
+      "priceCurrency": "CZK"
+     },
+     "availability": "https://schema.org/InStock",
+     "url": "https://www.expressdetailing.cz/poukaz"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {"@type": "Question", "name": "Hodí se poukaz jako vánoční dárek?", "acceptedAnswer": {"@type": "Answer", "text": "Ano. Přijde e-mailem jako PDF, můžete ho vytisknout a dát pod stromeček, nebo ho přeposlat. Termín si obdarovaný domluví sám, třeba až na jaře."}},
+    {"@type": "Question", "name": "Kolik poukaz stojí?", "acceptedAnswer": {"@type": "Answer", "text": "Poukaz na hloubkové čištění interiéru stojí 3 000 Kč, u MPV a 7místných vozů se doplácí 500 Kč. Poukaz na libovolnou částku je od 1 000 Kč."}},
+    {"@type": "Question", "name": "Kdy mi poukaz přijde?", "acceptedAnswer": {"@type": "Answer", "text": "E-mailem jako PDF ještě ten den, kdy platba dorazí."}},
+    {"@type": "Question", "name": "Co když obdarovaný bydlí dál?", "acceptedAnswer": {"@type": "Answer", "text": "Jezdím po Litomyšli a širokém okolí. Pokud obdarovaný bydlí dál, zavolejte mi a domluvíme se."}},
+    {"@type": "Question", "name": "Jak dlouho poukaz platí?", "acceptedAnswer": {"@type": "Answer", "text": "Do 31. 12. 2027, takže ho obdarovaný může uplatnit třeba až na jaře."}},
+    {"@type": "Question", "name": "Dá se poukaz vytisknout?", "acceptedAnswer": {"@type": "Answer", "text": "Ano. PDF můžete vytisknout a dát pod stromeček, nebo ho obdarovanému rovnou přeposlat e-mailem."}}
+   ]
   }
  ]
 }
 </script>
 <!-- /seo -->
-<meta name="description" content="Dárkový poukaz na čištění interiéru auta v Litomyšli a okolí. Vyberte poukaz a objednejte ho online.">
+<meta name="description" content="Vánoční dárek pro řidiče: poukaz na čištění interiéru auta. Přijede k obdarovanému domů, poukaz přijde e-mailem jako PDF. Litomyšl a široké okolí, od 1 000 Kč.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Dárkový poukaz na čištění interiéru auta | Express Detailing">
-<meta property="og:description" content="Dárkový poukaz na čištění interiéru auta v Litomyšli a okolí. Vyberte poukaz a objednejte ho online.">
+<meta property="og:title" content="Dárkový poukaz na čištění auta, vánoční dárek | Express Detailing">
+<meta property="og:description" content="Vánoční dárek pro řidiče: poukaz na čištění interiéru auta. Přijede k obdarovanému domů, poukaz přijde e-mailem jako PDF. Litomyšl a široké okolí, od 1 000 Kč.">
 <meta property="og:image" content="https://www.expressdetailing.cz/assets/poukaz/interier.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon-32.png" type="image/png">
@@ -433,6 +465,9 @@ main > section.section { height: auto; min-height: calc(var(--h, 1) * 100svh); }
 .pk-sample { margin: clamp(40px, 5vw, 64px) 0 0; max-width: 760px; }
 .pk-sample img { width: 100%; height: auto; display: block; border-radius: var(--r-md); border: 1px solid var(--line); box-shadow: 0 18px 40px color-mix(in srgb, var(--ink) 10%, transparent); }
 .pk-sample figcaption { margin-top: var(--s-3); font-size: var(--t-small); color: var(--muted); }
+.pk-gift { margin-top: clamp(80px, 10vw, 140px); max-width: 760px; }
+.pk-gift h2 { font-size: clamp(30px, 2.6vw, 44px); }
+.pk-gift .muted { margin-top: var(--s-4); }
 .pk-reviews { margin-top: clamp(80px, 10vw, 140px); }
 .pk-reviews h2 { font-size: clamp(30px, 2.6vw, 44px); }
 .pk-reviews .muted { margin-top: var(--s-3); }
@@ -520,7 +555,7 @@ main > section.section { height: auto; min-height: calc(var(--h, 1) * 100svh); }
       <div class="pk-hero">
         <div class="pk-hero__text">
           <h1 id="pk-h">Dárkový poukaz na čištění interiéru auta</h1>
-          <p class="pk-lead">Darujte čisté auto. Přijedu k obdarovanému domů nebo do práce, vodu i vybavení vozím s sebou. Litomyšl a okolí do 40 km, doprava zdarma. Poukaz platí do 31. 12. 2027.</p>
+          <p class="pk-lead">Darujte čisté auto. Přijedu k obdarovanému domů nebo do práce, vodu i vybavení vozím s sebou. Litomyšl a široké okolí, doprava zdarma. Poukaz platí do 31. 12. 2027.</p>
           <p class="pk-proof"><svg viewBox="0 0 90 16" aria-hidden="true"><g fill="currentColor"><path id="pst" d="M8 .8l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L.8 6.1l5-.7z"/><use href="#pst" x="18.5"/><use href="#pst" x="37"/><use href="#pst" x="55.5"/><use href="#pst" x="74"/></g></svg>5,0 na Googlu, přes 50 spokojených zákazníků</p>
           <div class="btn-row"><a class="btn btn--primary" href="#objednat">Vybrat poukaz</a><a class="btn btn--secondary" href="tel:+420792302615">Zavolat</a></div>
         </div>
@@ -548,11 +583,16 @@ main > section.section { height: auto; min-height: calc(var(--h, 1) * 100svh); }
         </div>
       </div>
 
+      <div class="pk-gift">
+        <h2>Vánoční dárek pro řidiče</h2>
+        <p class="muted">Poukaz na čištění auta potěší každého, kdo jezdí: partnera i partnerku, rodiče, kolegu nebo zaměstnance ve firmě. Nemusíte hádat velikost ani vkus a obdarovaný si termín vybere sám. Poukaz vám přijde e-mailem jako PDF, takže ho můžete vytisknout a dát pod stromeček, nebo ho rovnou přeposlat.</p>
+      </div>
+
       <div class="pk-how">
         <h2>Jak to funguje</h2>
         <ol>
           <li><b>Objednávka</b><em>2 minuty</em><span>Vyberete poukaz a vyplníte jméno, telefon a e-mail.</span></li>
-          <li><b>Platba přes QR kód</b><em>hned po objednávce</em><span>Číslo účtu, částku, variabilní symbol a QR kód pro mobilní banku uvidíte hned na obrazovce. Stejné údaje vám přijdou e-mailem.</span></li>
+          <li><b>Platba přes QR kód</b><em>hned po objednávce</em><span>QR kód pro mobilní banku uvidíte hned na obrazovce, stejný vám přijde e-mailem. Kdo QR kód použít nemůže, zavolá mi.</span></li>
           <li><b>Poukaz v PDF e-mailem</b><em data-promise>ještě ten den, kdy platba dorazí</em><span>Poukaz vám pošlu e-mailem jako PDF. Můžete ho vytisknout, nebo rovnou přeposlat obdarovanému.</span></li>
         </ol>
         <figure class="pk-sample"><img src="assets/poukaz/ukazka-pdf.jpg" alt="Ukázka poukazu v PDF na 2 000 Kč s platností do 31. 12. 2027" width="1664" height="832" loading="lazy"><figcaption>Takhle poukaz v PDF vypadá. Ukázka.</figcaption></figure>
@@ -588,7 +628,7 @@ main > section.section { height: auto; min-height: calc(var(--h, 1) * 100svh); }
         </select></label>
         <label class="field field--full" for="pk-note">Poznámka<textarea id="pk-note" name="note" placeholder="Například jméno obdarovaného nebo způsob předání"></textarea></label>
         <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
-        <p class="t-small muted">Po odeslání hned uvidíte číslo účtu, částku a QR kód pro platbu. Stejné údaje vám pošlu e-mailem. Poukaz vám pošlu e-mailem jako PDF ještě ten den, kdy platba dorazí. Údaje použiji jen k vyřízení objednávky. Více v <a class="link" href="ochrana-osobnich-udaju.html">zásadách ochrany osobních údajů</a>. Platí <a class="link" href="obchodni-podminky.html">obchodní podmínky</a>.</p>
+        <p class="t-small muted">Po odeslání hned uvidíte QR kód pro platbu, stejný vám pošlu e-mailem. Poukaz vám pošlu e-mailem jako PDF ještě ten den, kdy platba dorazí. Údaje použiji jen k vyřízení objednávky. Více v <a class="link" href="ochrana-osobnich-udaju.html">zásadách ochrany osobních údajů</a>. Platí <a class="link" href="obchodni-podminky.html">obchodní podmínky</a>.</p>
         <div class="btn-row"><button class="btn btn--primary" type="submit">Objednat poukaz</button></div>
         <p class="form__status" data-form-status></p>
       </form>
@@ -596,8 +636,10 @@ main > section.section { height: auto; min-height: calc(var(--h, 1) * 100svh); }
       <div class="pk-faq">
         <h2>Časté dotazy k poukazu</h2>
         <dl>
+          <dt>Hodí se poukaz jako vánoční dárek?</dt><dd>Ano. Přijde e-mailem jako PDF, můžete ho vytisknout a dát pod stromeček, nebo ho přeposlat. Termín si obdarovaný domluví sám, třeba až na jaře.</dd>
+          <dt>Kolik poukaz stojí?</dt><dd>Poukaz na hloubkové čištění interiéru stojí 3 000 Kč, u MPV a 7místných vozů se doplácí 500 Kč. Poukaz na libovolnou částku je od 1 000 Kč.</dd>
           <dt>Kdy mi poukaz přijde?</dt><dd>E-mailem jako PDF <span data-promise>ještě ten den, kdy platba dorazí</span>.</dd>
-          <dt>Co když obdarovaný bydlí dál?</dt><dd>Jezdím do 40 km od Litomyšle. Kdo bydlí dál, může auto přivézt na mé místo v Litomyšli.</dd>
+          <dt>Co když obdarovaný bydlí dál?</dt><dd>Jezdím po Litomyšli a širokém okolí. Pokud obdarovaný bydlí dál, zavolejte mi a domluvíme se.</dd>
           <dt>Jak dlouho poukaz platí?</dt><dd>Do 31. 12. 2027, takže ho obdarovaný může uplatnit třeba až na jaře.</dd>
           <dt>Dá se poukaz vytisknout?</dt><dd>Ano. PDF můžete vytisknout a dát pod stromeček, nebo ho obdarovanému rovnou přeposlat e-mailem.</dd>
         </dl>
@@ -710,11 +752,11 @@ main > section.section { height: auto; min-height: calc(var(--h, 1) * 100svh); }
   function kc(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' Kč'; }
   form.addEventListener('form:sent', function (e) {
     var d = e.detail || {}, when = d.promise || 'po připsání platby';
-    if (d.account && d.qr) {
+    if (d.qr) {
       box.innerHTML = '<div class="pk-done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><h2>Objednáno. Děkuji!</h2><p>Objednávka poukazu je přijatá. Teď už jen zaplatíte a poukaz vám pošlu.</p></div></div>' +
-        '<dl><dt>Číslo účtu</dt><dd>' + esc(d.account) + '</dd><dt>Částka</dt><dd>' + esc(kc(d.amount)) + '</dd><dt>Variabilní symbol</dt><dd>' + esc(d.vs) + '</dd></dl>' +
+        '<dl><dt>Částka</dt><dd>' + esc(kc(d.amount)) + '</dd><dt>Variabilní symbol</dt><dd>' + esc(d.vs) + '</dd></dl>' +
         '<img src="' + esc(d.qr) + '" alt="QR kód pro platbu" width="200" height="200">' +
-        '<p class="pk-pay__vs"><b>Při platbě prosím vyplňte variabilní symbol ' + esc(d.vs) + '.</b> Podle něj platbu poznám a pošlu poukaz právě vám. Pokud platíte bez QR kódu, napište do zprávy pro příjemce i své jméno.</p>' + '<p>QR kód naskenujte v mobilní bance, všechny údaje včetně variabilního symbolu se vyplní samy. Stejné údaje jsem vám poslal e-mailem. Poukaz vám pošlu e-mailem jako PDF ' + esc(when) + '.</p>';
+        '<p>QR kód načtěte v mobilní bance, částka i variabilní symbol se vyplní samy. Stejný QR kód jsem vám poslal e-mailem. Poukaz vám pošlu e-mailem jako PDF ' + esc(when) + ', kdy platba dorazí.</p>' + '<p class="pk-pay__vs">Pokud QR kód nemůžete použít, zavolejte mi na <a class="link" href="tel:+420792302615">792 302 615</a> a platbu domluvíme.</p>';
     } else {
       box.innerHTML = '<div class="pk-done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><h2>Objednáno. Děkuji!</h2><p>Objednávka poukazu je přijatá. Ozvu se vám s platebními údaji. Poukaz vám pošlu e-mailem jako PDF ' + esc(when) + '.</p></div></div>';
     }
