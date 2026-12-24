@@ -1,4 +1,8 @@
 # Cloudflare Pages přesměrování
-# Stará URL firemní stránky -> úvodní stránka (firemní stránka je zatím skrytá)
+# Firemní stránka je vypnutá: stará i novější adresa vedou na úvodní stránku.
+# Soubor pro-firmy.html zůstává v repozitáři. Pro obnovení stránky smažte tři řádky /pro-firmy.
 /firemni-cisteni / 301
 /firemni-cisteni/ / 301
+/pro-firmy / 301
+/pro-firmy/ / 301
+/pro-firmy.html / 301
